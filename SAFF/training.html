@@ -30,7 +30,7 @@ var app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mo
 // «تمريني» يتحوّل بعد تفعيل الحماية الجديدة: غيّر HOLD إلى false
 var HOLD=/\/sports\.html$/i.test(location.pathname);
 if(HOLD){ document.getElementById('go').remove(); document.querySelector('h1').textContent='نحدّث «تمريني» الآن'; document.querySelector('p').textContent='بياناتكم محفوظة. سيرسل لكم مجلس الإدارة الرابط الجديد قريبًا.'; }
-else if(app) document.getElementById('m').className='app'; else location.replace(to);
+else if(app){ /* خطوات التثبيت الجديدة تظهر بعد تثبيت الاسم النهائي للرابط: document.getElementById('m').className='app'; */ } else location.replace(to);
 </script>
 </body>
 </html>
