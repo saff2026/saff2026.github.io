@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>انتقل التطبيق</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;font-family:-apple-system,system-ui,"Segoe UI",Tahoma,sans-serif;background:#F2F2F7;color:#111;line-height:1.7}
+main{width:100%;max-width:420px;background:#fff;border-radius:28px;padding:32px 24px;text-align:center}
+h1{font-size:26px;margin:0 0 8px}p{margin:0 0 20px;color:#555;font-size:17px}
+a{display:block;background:#0A7A4E;color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:16px;padding:14px}
+ol{display:none;text-align:right;margin:28px 0 0;padding:0 22px 0 0;font-size:17px}li{margin-bottom:12px}.app ol{display:block}
+@media(prefers-color-scheme:dark){body{background:#000;color:#fff}main{background:#1C1C1E}p{color:#aaa}}
+</style>
+</head>
+<body>
+<main id="m">
+<h1>انتقل التطبيق إلى رابط جديد</h1>
+<p>بياناتكم كما هي، وتغيّر الرابط فقط.</p>
+<a id="go" href="https://tamreni.github.io/SAFF/">افتح التطبيق الجديد</a>
+<ol><li>اضغط الزر، ثم افتح الصفحة في سفاري أو كروم.</li><li>أضفها إلى الشاشة الرئيسية.</li><li>احذف هذه الأيقونة القديمة.</li></ol>
+</main>
+<script>
+// يحوّل أي رابط قديم إلى الصفحة نفسها في الموقع الجديد، ومعه رابط المجموعة إن وُجد
+var to='https://tamreni.github.io'+(location.pathname==='/'?'/SAFF/':location.pathname)+location.search+location.hash;
+document.getElementById('go').href=to;
+// الأيقونة المثبتة: نعرض خطوات التثبيت الجديدة بدل التحويل التلقائي
+var app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+// «تمريني» يتحوّل بعد تفعيل الحماية الجديدة: غيّر HOLD إلى false
+var HOLD=/\/sports\.html$/i.test(location.pathname);
+if(HOLD){ document.getElementById('go').remove(); document.querySelector('h1').textContent='نحدّث «تمريني» الآن'; document.querySelector('p').textContent='بياناتكم محفوظة. سيرسل لكم مجلس الإدارة الرابط الجديد قريبًا.'; }
+else if(app) document.getElementById('m').className='app'; else location.replace(to);
+</script>
+</body>
+</html>
