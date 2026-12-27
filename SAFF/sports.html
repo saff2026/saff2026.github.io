@@ -27,10 +27,7 @@ var to='https://tamreni.github.io'+(location.pathname==='/'?'/app/':location.pat
 document.getElementById('go').href=to;
 // الأيقونة المثبتة: نعرض خطوات التثبيت الجديدة بدل التحويل التلقائي
 var app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-// «تمريني» يتحوّل بعد تفعيل الحماية الجديدة: غيّر HOLD إلى false
-var HOLD=/\/sports\.html$/i.test(location.pathname);
-if(HOLD){ document.getElementById('go').remove(); document.querySelector('h1').textContent='نحدّث «تمريني» الآن'; document.querySelector('p').textContent='بياناتكم محفوظة. سيرسل لكم مجلس الإدارة الرابط الجديد قريبًا.'; }
-else if(app) document.getElementById('m').className='app'; else location.replace(to);
+if(app) document.getElementById('m').className='app'; else location.replace(to);
 </script>
 </body>
 </html>
