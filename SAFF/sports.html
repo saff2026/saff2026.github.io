@@ -18,19 +18,19 @@ ol{display:none;text-align:right;margin:28px 0 0;padding:0 22px 0 0;font-size:17
 <main id="m">
 <h1>انتقل التطبيق إلى رابط جديد</h1>
 <p>بياناتكم كما هي، وتغيّر الرابط فقط.</p>
-<a id="go" href="https://tamreni.github.io/SAFF/">افتح التطبيق الجديد</a>
+<a id="go" href="https://tamreni.github.io/app/">افتح التطبيق الجديد</a>
 <ol><li>اضغط الزر، ثم افتح الصفحة في سفاري أو كروم.</li><li>أضفها إلى الشاشة الرئيسية.</li><li>احذف هذه الأيقونة القديمة.</li></ol>
 </main>
 <script>
 // يحوّل أي رابط قديم إلى الصفحة نفسها في الموقع الجديد، ومعه رابط المجموعة إن وُجد
-var to='https://tamreni.github.io'+(location.pathname==='/'?'/SAFF/':location.pathname)+location.search+location.hash;
+var to='https://tamreni.github.io'+(location.pathname==='/'?'/app/':location.pathname.replace(/^\/SAFF(?=\/|$)/i,'/app'))+location.search+location.hash;
 document.getElementById('go').href=to;
 // الأيقونة المثبتة: نعرض خطوات التثبيت الجديدة بدل التحويل التلقائي
 var app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 // «تمريني» يتحوّل بعد تفعيل الحماية الجديدة: غيّر HOLD إلى false
 var HOLD=/\/sports\.html$/i.test(location.pathname);
 if(HOLD){ document.getElementById('go').remove(); document.querySelector('h1').textContent='نحدّث «تمريني» الآن'; document.querySelector('p').textContent='بياناتكم محفوظة. سيرسل لكم مجلس الإدارة الرابط الجديد قريبًا.'; }
-else if(app){ /* خطوات التثبيت الجديدة تظهر بعد تثبيت الاسم النهائي للرابط: document.getElementById('m').className='app'; */ } else location.replace(to);
+else if(app) document.getElementById('m').className='app'; else location.replace(to);
 </script>
 </body>
 </html>
